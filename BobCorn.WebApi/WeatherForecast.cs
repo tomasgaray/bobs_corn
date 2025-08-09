@@ -1,4 +1,4 @@
-namespace Bobs.Server
+namespace BobCorn.WebApi
 {
     public class WeatherForecast
     {

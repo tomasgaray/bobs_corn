@@ -1,0 +1,16 @@
+BobCorn.WebApi/bin/
+BobCorn.WebApi/obj/
+
+BobCorn.Domain/bin/
+BobCorn.Domain/obj/
+
+BobCorn.Infrastructure/bin/
+BobCorn.Infrastructure/obj/
+
+BobCorn.Presentation/bin/
+BobCorn.Presentation/obj/
+
+BobCorn.Tests/bin/
+BobCorn.Tests/obj/
+
+.vs/

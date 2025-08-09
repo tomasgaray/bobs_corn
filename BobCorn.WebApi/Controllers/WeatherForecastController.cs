@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
 
-namespace Bobs.Server.Controllers
+namespace BobCorn.WebApi.Controllers
 {
     [ApiController]
     [Route("[controller]")]
@@ -18,6 +17,7 @@ namespace Bobs.Server.Controllers
         {
             _logger = logger;
         }
+
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {

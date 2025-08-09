@@ -13,6 +13,7 @@ function App() {
             <h2>This is a test example, the famer don't know how to make a post request :(</h2>
             <h3>But we will help him :)</h3>
             <button className='shadow-xl' onClick={handleGoAhead}>Go ahead</button>
+
         </div>
     );
 
