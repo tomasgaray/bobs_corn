@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace BobCorn.WebApi.Controllers
 {
@@ -18,6 +19,7 @@ namespace BobCorn.WebApi.Controllers
             _logger = logger;
         }
 
+        [EnableRateLimiting("OneCornPerClient")]
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
