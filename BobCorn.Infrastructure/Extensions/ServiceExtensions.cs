@@ -17,6 +17,6 @@ public static class ServiceExtensions
     {
         string? connectionString = configuration.GetConnectionString("sqliteConnection");
         services.AddDbContext<BobCornDbContext>(options =>
-            options.UseSqlite(connectionString, b => b.MigrationsAssembly("BobCorn")));
+            options.UseSqlite(connectionString, b => b.MigrationsAssembly("BobCorn.Infrastructure")));
     }
 }
