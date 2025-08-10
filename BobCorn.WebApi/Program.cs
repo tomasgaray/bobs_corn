@@ -1,6 +1,4 @@
-
-using BobCorn.Handles.Commands;
-using BobCorn.Handles.Hanlders;
+using BobCorn.Handles.Handlers;
 using BobCorn.Infrastructure.Extensions;
 using System.Threading.RateLimiting;
 
