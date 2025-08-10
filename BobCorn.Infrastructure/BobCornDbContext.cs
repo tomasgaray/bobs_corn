@@ -1,0 +1,21 @@
+﻿using BobCorn.Domain.Entities;
+using BobCorn.Infrastructure.Mapping;
+using Microsoft.EntityFrameworkCore;
+
+namespace BobCorn.Infrastructure;
+
+public class BobCornDbContext : DbContext
+{
+    public BobCornDbContext(DbContextOptions<BobCornDbContext> options) : base(options)
+    {
+    }
+
+    public DbSet<Client> Client { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        //This is something I learned recently. I used to create a new instance like this: new ClientEfMapping(modelBuilder.Entity<Client>()); for every new mapping
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClientEfMapping).Assembly);
+        base.OnModelCreating(modelBuilder);
+    }
+}
