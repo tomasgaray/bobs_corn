@@ -1,29 +1,31 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
+import { ClientProvider } from './contexts/clientContext';
+import WellcomeLayout from './layout/WellcomeLayout';
+import WellcomePage from './pages/WellcomePage';
+import PrivateRoute from './PrivateRoute';
+import UserLayout from './layout/UserLayout';
+import MyCornPage from './pages/MyCornPage';
+import BuyItemPage from './pages/BuyItemPage';
 
 function App() {
-
-
-    const handleGoAhead = async () =>{
-        await populateWeatherData();
-    }
-
     return (
-        <div>
-            <h1>Hi mates</h1>
-            <h2>This is a test example, the famer don't know how to make a post request :(</h2>
-            <h3>But we will help him :)</h3>
-            <button className='shadow-xl' onClick={handleGoAhead}>Go ahead</button>
-
-        </div>
+         <ClientProvider>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<PrivateRoute component={<UserLayout />} />} > 
+                        <Route path="/" element={<BuyItemPage/>} />
+                        <Route path="/my-corn" element={<MyCornPage/>} />           
+                        <Route path="/*" element={<Navigate state={{ from: "*" }}to="/" />} />
+                    </Route>
+                    <Route path="/wellcome" element={<WellcomeLayout />}> 
+                        <Route path="signup" element={<WellcomePage />} />
+                    </Route>
+                    <Route path="/*" element={<Navigate state={{ from: "*" }}to="/" />} /> 
+                </Routes>     
+            </BrowserRouter>
+        </ClientProvider>
     );
-
-    async function populateWeatherData() {
-        const response = await fetch('weatherforecast');
-        if (response.ok) {
-            const data = await response.json();
-            console.log("data", data)
-        }
-    }
 }
 
 export default App;

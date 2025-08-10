@@ -11,6 +11,7 @@ public class ClientEfMapping : IEntityTypeConfiguration<Client>
     {
         builder.HasKey(x => x.ClientId);
         builder.Property(x => x.ClientId).ValueGeneratedOnAdd();
+        builder.HasIndex(x=> x.Email).IsUnique();
         builder.ToTable("Client");
     }
 }

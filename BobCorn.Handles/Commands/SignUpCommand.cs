@@ -3,9 +3,9 @@ using MediatR;
 
 namespace BobCorn.Handles.Commands;
 
-public class CheckIfClientExistCommand : IRequest<Client> {
+public class SignUpCommand : IRequest<Client> {
     public string Email { get; }
-    public CheckIfClientExistCommand(string email)
+    public SignUpCommand(string email)
     {
         Email = email;
     }
