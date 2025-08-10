@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
-import { useClient } from '../hooks/clientAuth';
+import { useClient } from '../hooks/useClient';
 
 function WellcomeLayout(){
     const { logout } = useClient();

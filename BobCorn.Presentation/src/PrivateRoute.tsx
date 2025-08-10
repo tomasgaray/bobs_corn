@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { type ReactNode } from 'react';
-import { useClient } from './hooks/clientAuth';
+import { useClient } from './hooks/useClient';
 
 interface PrivateRouteProps {
     component: ReactNode;
