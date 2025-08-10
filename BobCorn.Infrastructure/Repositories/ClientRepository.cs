@@ -1,5 +1,4 @@
-﻿
-using BobCorn.Domain.Entities;
+﻿using BobCorn.Domain.Entities;
 using BobCorn.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,7 +11,7 @@ public class ClientRepository : IClientRepository
     {
         _dbContext = dbContext;
     }
-    public async Task<Client> CheckIfClientExist(string email, CancellationToken cancellationToken){
+    public async Task<Client> SignUp(string email, CancellationToken cancellationToken){
 
         var client = await _dbContext.Client.FirstOrDefaultAsync(x => x.Email == email);
         if (client != null)
@@ -28,9 +27,6 @@ public class ClientRepository : IClientRepository
         _dbContext.Client.Add(clientToBeAdded);
         await _dbContext.SaveChangesAsync(cancellationToken);
 
-
         return clientToBeAdded;
-
-
     }
 }

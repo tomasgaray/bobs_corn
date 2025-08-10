@@ -22,13 +22,17 @@ builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddPolicy("OneCornPerClient", httpContext =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString(),
+    {
+        var email = httpContext.Request.Headers["email"].FirstOrDefault();
+
+        return RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: email,
             factory: _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = 1,
                 Window = TimeSpan.FromSeconds(60),
-            }));
+            });
+    });
 });
 
 builder.Services.AddCors(options =>
