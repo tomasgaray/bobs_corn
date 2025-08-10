@@ -2,8 +2,8 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-
 namespace BobCorn.WebApi.Controllers;
+
 [ApiController]
 [Route("api/[controller]")]
 public class ItemController : ControllerBase

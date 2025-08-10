@@ -2,7 +2,7 @@
 using BobCorn.Domain.Interfaces;
 using BobCorn.Handles.Commands;
 using MediatR;
-namespace BobCorn.Handles.Hanlders;
+namespace BobCorn.Handles.Handlers;
 
 public class GetItemsHandler : IRequestHandler<GetItemsCommand, List<Item>>
 {
