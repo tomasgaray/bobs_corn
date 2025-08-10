@@ -8,14 +8,16 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.19" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.19"/>      
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.19" />      
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.19" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.19" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.19" />
+    <PackageReference Include="FluentValidation" Version="12.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\BobCorn.Domain\BobCorn.Domain.csproj" />
+    <ProjectReference Include="..\BobCorn.Handles\BobCorn.Handles.csproj" />
   </ItemGroup>
 
 </Project>
