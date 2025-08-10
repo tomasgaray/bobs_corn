@@ -1,4 +1,5 @@
 
+using BobCorn.Infrastructure.Extensions;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,10 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddServices();
+builder.Services.AddBobCornDbContext(builder.Configuration);
+
 
 builder.Services.AddRateLimiter(options =>
 {
@@ -22,6 +27,15 @@ builder.Services.AddRateLimiter(options =>
                 Window = TimeSpan.FromSeconds(60),
             }));
 });
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", builder => builder
+    .AllowAnyOrigin()
+    .AllowAnyMethod()
+    .AllowAnyHeader());
+});
+
 
 var app = builder.Build();
 

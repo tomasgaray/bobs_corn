@@ -13,4 +13,7 @@ BobCorn.Presentation/obj/
 BobCorn.Tests/bin/
 BobCorn.Tests/obj/
 
+BobCorn.Handles/bin/
+BobCorn.Handles/obj/
+
 .vs/

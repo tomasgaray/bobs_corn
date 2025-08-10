@@ -17,9 +17,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BobCorn.Infrastructure\BobCorn.Infrastructure.csproj" />
     <ProjectReference Include="..\BobCorn.Presentation\BobCorn.Presentation.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Dto\" />
   </ItemGroup>
 
 </Project>
