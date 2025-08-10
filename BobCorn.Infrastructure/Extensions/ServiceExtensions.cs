@@ -1,4 +1,5 @@
-﻿using BobCorn.Domain.Interfaces;
+﻿using BobCorn.Domain.Entities;
+using BobCorn.Domain.Interfaces;
 using BobCorn.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -10,7 +11,10 @@ public static class ServiceExtensions
 {
     public static void AddServices(this IServiceCollection services)
     {
-        services.AddTransient<IOrderRepository, OrderRepository>();
+        services.AddScoped<IRepository<Client>, Repository<Client>>();
+        services.AddScoped<IRepository<Item>, Repository<Item>>();
+        services.AddScoped<IRepository<Order>, Repository<Order>>();
+        services.AddScoped<IRepository<OrderLine>, Repository<OrderLine>>();
     }
 
     public static void AddBobCornDbContext(this IServiceCollection services, IConfiguration configuration)
