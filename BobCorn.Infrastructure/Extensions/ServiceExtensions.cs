@@ -1,6 +1,8 @@
 ﻿using BobCorn.Domain.Entities;
 using BobCorn.Domain.Interfaces;
+using BobCorn.Handles.Validations;
 using BobCorn.Infrastructure.Repositories;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +17,10 @@ public static class ServiceExtensions
         services.AddScoped<IRepository<Item>, Repository<Item>>();
         services.AddScoped<IRepository<Order>, Repository<Order>>();
         services.AddScoped<IRepository<OrderLine>, Repository<OrderLine>>();
+        services.AddScoped<IClientRepository, ClientRepository>();
+
+
+        services.AddScoped<IValidator<Client>, ClientValidator>();
     }
 
     public static void AddBobCornDbContext(this IServiceCollection services, IConfiguration configuration)
