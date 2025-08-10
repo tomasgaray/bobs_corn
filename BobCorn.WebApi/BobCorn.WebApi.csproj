@@ -14,9 +14,11 @@
       <Version>8.*-*</Version>
     </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="MediatR" Version="13.0.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BobCorn.Handles\BobCorn.Handles.csproj" />
     <ProjectReference Include="..\BobCorn.Infrastructure\BobCorn.Infrastructure.csproj" />
     <ProjectReference Include="..\BobCorn.Presentation\BobCorn.Presentation.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
