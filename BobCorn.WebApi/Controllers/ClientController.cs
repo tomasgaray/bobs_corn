@@ -15,12 +15,12 @@ public class ClientController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpGet("GetByEmail")]
-    public async Task<IActionResult> GetClientByEmail([FromQuery(Name = "Email")] string Email,CancellationToken cancellationToken)
+    [HttpGet("SignUp")]
+    public async Task<IActionResult> SignUp([FromQuery(Name = "Email")] string Email,CancellationToken cancellationToken)
     {
         try
         {
-            var request = new CheckIfClientExistCommand(Email);
+            var request = new SignUpCommand(Email);
             var client = await _mediator.Send(request, cancellationToken);
             return Ok(client);
         }
