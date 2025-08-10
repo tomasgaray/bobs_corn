@@ -1,4 +1,4 @@
-
+using BobCorn.Handles.Handlers;
 using BobCorn.Infrastructure.Extensions;
 using System.Threading.RateLimiting;
 
@@ -11,9 +11,12 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(typeof(GetItemsHandler).Assembly));
+
+
 builder.Services.AddServices();
 builder.Services.AddBobCornDbContext(builder.Configuration);
-
 
 builder.Services.AddRateLimiter(options =>
 {

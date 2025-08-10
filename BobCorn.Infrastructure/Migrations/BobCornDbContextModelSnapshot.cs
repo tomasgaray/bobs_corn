@@ -23,7 +23,7 @@ namespace BobCorn.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("UserName")
+                    b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -56,7 +56,7 @@ namespace BobCorn.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ItemId = new Guid("fdda8891-e04b-443b-aac1-63a6cc845df0"),
+                            ItemId = new Guid("590692a3-89ef-48a4-86ad-6d64cdc1f8ec"),
                             Name = "Corn",
                             PhotoUrl = "https://www.shutterstock.com/image-photo/fresh-corn-isolated-on-white-600nw-2567133877.jpg",
                             Price = 0.5

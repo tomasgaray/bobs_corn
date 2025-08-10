@@ -5,12 +5,12 @@ namespace BobCorn.Infrastructure.Repositories;
 
 public class Repository<T> : IRepository<T> where T : class
 {
-    private readonly BobCornDbContext _bobCornDbContext;
+    private readonly BobCornDbContext _dbContext;
     private readonly DbSet<T> _dbSet;
-    public Repository(BobCornDbContext bobCornDbContext)
+    public Repository(BobCornDbContext dbContext)
     {
-        _bobCornDbContext = bobCornDbContext;
-        _dbSet = _bobCornDbContext.Set<T>();
+        _dbContext = dbContext;
+        _dbSet = _dbContext.Set<T>();
     }
     public async Task<List<T>> GetAll(CancellationToken cancellationToken)
     {
@@ -25,12 +25,12 @@ public class Repository<T> : IRepository<T> where T : class
     public async Task Add(T entity, CancellationToken cancellationToken)
     {
         _dbSet.Add(entity);
-        await _bobCornDbContext.SaveChangesAsync(cancellationToken);
+        await _dbContext.SaveChangesAsync(cancellationToken);
     }
 
     public async Task Update(T entity, CancellationToken cancellationToken)
     {
         _dbSet.Update(entity);
-        await _bobCornDbContext.SaveChangesAsync(cancellationToken);
+        await _dbContext.SaveChangesAsync(cancellationToken);
     }
 }
