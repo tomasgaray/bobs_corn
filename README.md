@@ -61,5 +61,5 @@ git clone https://gitlab.com/tom07/bobs_corn.git
 cd bobs_corn
 ```
 
-### 2. Run npm install
-open the `BobCorn.sln` file and just play the project :)
+### 2. Run
+Just open the `BobCorn.sln` file and hit play! The frontend will be available at [https://localhost:63108/]
