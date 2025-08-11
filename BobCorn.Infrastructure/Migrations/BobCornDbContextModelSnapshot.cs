@@ -29,6 +29,9 @@ namespace BobCorn.Infrastructure.Migrations
 
                     b.HasKey("ClientId");
 
+                    b.HasIndex("Email")
+                        .IsUnique();
+
                     b.ToTable("Client", (string)null);
                 });
 
@@ -46,8 +49,8 @@ namespace BobCorn.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<double>("Price")
-                        .HasColumnType("REAL");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("TEXT");
 
                     b.HasKey("ItemId");
 
@@ -56,10 +59,10 @@ namespace BobCorn.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            ItemId = new Guid("590692a3-89ef-48a4-86ad-6d64cdc1f8ec"),
+                            ItemId = new Guid("9483b063-76c2-4466-91e1-fc1ec1978fe7"),
                             Name = "Corn",
                             PhotoUrl = "https://www.shutterstock.com/image-photo/fresh-corn-isolated-on-white-600nw-2567133877.jpg",
-                            Price = 0.5
+                            Price = 0.5m
                         });
                 });
 
