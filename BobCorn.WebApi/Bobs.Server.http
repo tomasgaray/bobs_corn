@@ -1,6 +1,11 @@
 @Server_HostAddress = http://localhost:5176
 
-GET {{Server_HostAddress}}/weatherforecast/
+GET {{Server_HostAddress}}/api/item
+Accept: application/json
+
+###
+
+GET {{Server_HostAddress}}/api/client/GetByEmail?email=tomasgaray07@gmail.com
 Accept: application/json
 
 ###
