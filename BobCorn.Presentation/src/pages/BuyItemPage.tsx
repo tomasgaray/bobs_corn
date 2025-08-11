@@ -3,6 +3,9 @@ import type { Item } from "../interfaces/item";
 import ItemCard from "../components/ItemCard";
 import Button from "../components/Button";
 import { useClient } from "../hooks/useClient";
+import { showError, showSuccess } from "../components/alert";
+import Title from "../components/Title";
+import Loading from "../components/Loading";
 
 function BuyItemPage(){
   const [items, setItems] = useState<Item[]>([]);
@@ -19,7 +22,10 @@ function BuyItemPage(){
       if (response.ok) {
         const data = await response.json();
         setItems(data);
-      }      
+      }
+      else{
+        showError("Sorry we could not load the items")
+      }
       setLoading(false);
   }
 
@@ -38,18 +44,17 @@ function BuyItemPage(){
         }
       );
       if (response.ok) {
-        //TODO show alert
-        alert("Success, thanks for your purchase");
+        showSuccess("Purchase success, thank you!");
       } 
-      if(response.status == 429){
-        alert("Too many requests, please try later");
-      }     
+      else if(response.status == 429){
+        showError("Too many requests, please try later")
+      } 
       setLoading(false);
   }
 
   function renderItems(){
     if(loading){
-      return <>loading...</>
+      return <Loading/>
     }
     if(items.length ==0){
       return <>
@@ -71,7 +76,7 @@ function BuyItemPage(){
   return (
      <>
         <div className="justify-center content-center flex flex-col items-center">       
-           <h1 className='bg-linear-to-r from-rose-500 to-violet-500 bg-clip-text text-5xl font-extrabold text-transparent mb-8'>Please select an item</h1>
+          <Title text={"Items"}/>
           {renderItems()}
         </div>
     </>
