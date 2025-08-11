@@ -2,6 +2,7 @@
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace BobCorn.WebApi.Controllers;
 
@@ -15,6 +16,7 @@ public class BuyCornController : ControllerBase
         _mediator = mediator;
     }
 
+    [EnableRateLimiting("OneCornPerClient")]
     [HttpPost]
     public async Task<IActionResult> SignUp([FromBody] BuyCornCommand request, CancellationToken cancellationToken)
     {
