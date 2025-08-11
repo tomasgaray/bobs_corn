@@ -20,6 +20,12 @@ function WellcomePage(){
         await signup(email);
     }
 
+    const handleKeyDown = async (event:React.KeyboardEvent<HTMLInputElement>)=>{
+      if (event.key != 'Enter') return;
+      if(!email)return;
+      await signup(email);
+    }
+
   return ( 
         <>
           <div className="min-h-[calc(100vh-300px)] px-6 py-6 justify-center content-center flex flex-col items-center">
@@ -31,6 +37,7 @@ function WellcomePage(){
                     type="email"
                     id="email"
                     name="email"
+                    onKeyDown={handleKeyDown}
                     placeholder="example@example.com"
                     onChange={(e)=>{
                         setEmail(e.target.value);

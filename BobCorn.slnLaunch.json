@@ -4,11 +4,8 @@
     "Projects": [
       {
         "Path": "BobCorn.WebApi\\BobCorn.WebApi.csproj",
-        "Action": "Start"
-      },
-      {
-        "Path": "BobCorn.Presentation\\BobCorn.Presentation.esproj",
-        "Action": "Start"
+        "Action": "Start",
+        "DebugTarget": "BobCorn.WebApi"
       }
     ]
   }
