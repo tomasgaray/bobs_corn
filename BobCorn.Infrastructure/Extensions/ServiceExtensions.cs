@@ -1,5 +1,6 @@
 ﻿using BobCorn.Domain.Entities;
 using BobCorn.Domain.Interfaces;
+using BobCorn.Handles.Commands;
 using BobCorn.Handles.Validations;
 using BobCorn.Infrastructure.Repositories;
 using FluentValidation;
@@ -21,6 +22,7 @@ public static class ServiceExtensions
 
 
         services.AddScoped<IValidator<Client>, ClientValidator>();
+        services.AddScoped<IValidator<BuyCornCommand>, BuyCornValidator>();
     }
 
     public static void AddBobCornDbContext(this IServiceCollection services, IConfiguration configuration)

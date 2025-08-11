@@ -13,7 +13,7 @@ public class ClientRepository : IClientRepository
     }
     public async Task<Client> SignUp(string email, CancellationToken cancellationToken){
 
-        var client = await _dbContext.Client.FirstOrDefaultAsync(x => x.Email == email);
+        var client = await GetByEmail(email, cancellationToken);
         if (client != null)
         {
             return client;
@@ -28,5 +28,10 @@ public class ClientRepository : IClientRepository
         await _dbContext.SaveChangesAsync(cancellationToken);
 
         return clientToBeAdded;
+    }
+
+    public async Task<Client?> GetByEmail(string email, CancellationToken cancellationToken)
+    {
+        return await _dbContext.Client.FirstOrDefaultAsync(x => x.Email == email, cancellationToken);
     }
 }

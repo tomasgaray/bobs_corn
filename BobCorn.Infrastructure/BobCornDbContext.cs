@@ -17,8 +17,6 @@ public class BobCornDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         //This is something I learned recently. I used to create a new instance like this: new ClientEfMapping(modelBuilder.Entity<Client>()); for every new mapping
-        // new ClientEfMapping(modelBuilder.Entity<Client>());
-        Console.Write(typeof(ClientEfMapping).Assembly);
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClientEfMapping).Assembly);
         base.OnModelCreating(modelBuilder);
     }
