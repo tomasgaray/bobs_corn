@@ -61,7 +61,19 @@ git clone https://gitlab.com/tom07/bobs_corn.git
 cd bobs_corn
 ```
 
-### 2. Run
+### 2. Make sure you are usig **Node 22** (LTS) and **Net Core 8** (LTS)
+If you're using NVM, you can follow these commands or download node installer here [https://nodejs.org/es/download](https://nodejs.org/es/download)
+
+```
+    nvm install 22 
+    nvm use 22
+```
+Make sure you have install Net Core SDK 8, if not, you can download it here. [https://dotnet.microsoft.com/en-us/download/dotnet/8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+```
+    dotnet --list-sdks
+```
+
+### 3. Run
 Just open the `BobCorn.sln` file and hit play! The frontend will be available at [https://localhost:63108/]
 
 
