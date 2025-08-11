@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BobCorn.Domain", "BobCorn.D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BobCorn.Handles", "BobCorn.Handles\BobCorn.Handles.csproj", "{6D42D4E8-AC08-4B81-AB41-EAA3E66C40F4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BobCorn.Shared", "BobCorn.Shared\BobCorn.Shared.csproj", "{4D7F0B13-C760-476F-93EA-0E8EA8540802}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,6 +49,10 @@ Global
 		{6D42D4E8-AC08-4B81-AB41-EAA3E66C40F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D42D4E8-AC08-4B81-AB41-EAA3E66C40F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D42D4E8-AC08-4B81-AB41-EAA3E66C40F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D7F0B13-C760-476F-93EA-0E8EA8540802}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D7F0B13-C760-476F-93EA-0E8EA8540802}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D7F0B13-C760-476F-93EA-0E8EA8540802}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D7F0B13-C760-476F-93EA-0E8EA8540802}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
