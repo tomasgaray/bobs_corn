@@ -62,7 +62,4 @@ cd bobs_corn
 ```
 
 ### 2. Run npm install
-cd BobCorn.Presentation
-
-### 4. Run the project
-dotnet run --project BobCorn.WebApi
+open the `BobCorn.sln` file and just play the project :)
