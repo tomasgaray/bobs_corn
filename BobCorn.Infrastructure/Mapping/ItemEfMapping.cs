@@ -17,7 +17,7 @@ public class ItemEfMapping : IEntityTypeConfiguration<Item>
             ItemId = Guid.NewGuid(),
             Name = "Corn",
             PhotoUrl = "https://www.shutterstock.com/image-photo/fresh-corn-isolated-on-white-600nw-2567133877.jpg",
-            Price  = 0.5
+            Price  = (decimal)0.5
         });
     }
 }

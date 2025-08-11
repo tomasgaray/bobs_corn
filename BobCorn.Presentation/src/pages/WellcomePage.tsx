@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useClient } from "../hooks/useClient";
 import { useNavigate } from "react-router-dom";
+import Button from "../components/Button";
 
 function WellcomePage(){
     const [email, setEmail] = useState<string>("");
@@ -18,7 +19,7 @@ function WellcomePage(){
         await signup(email);
     }
 
-  return (
+  return ( 
         <>
           <div className="min-h-[calc(100vh-300px)] px-6 py-6 justify-center content-center flex flex-col items-center">
             <h1 className='bg-linear-to-r from-rose-500 to-violet-500 bg-clip-text text-5xl font-extrabold text-transparent'>!Hi there!</h1>
@@ -39,12 +40,11 @@ function WellcomePage(){
 
             <h2>!Be careful if you enter your email incorrectly, you might end up giving the corn to someone else!</h2>
 
-            <button 
-                className={"px-6 py-2 shadow-sm  rounded-lg text-white mt-5 bg-linear-to-r  " + (!email ? 'from-slate-300 to-gray-300' : ' from-slate-600 to-gray-500')}
+            <Button 
                 disabled={!email}
-                onClick={handleGoAhead}>
-                Go ahead
-            </button>
+                onClick={handleGoAhead}
+                label={"Go ahead"}>
+            </Button>
 
           </div>
         </>

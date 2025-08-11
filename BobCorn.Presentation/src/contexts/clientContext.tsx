@@ -12,8 +12,9 @@ export const ClientProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const logout = () => {
+    setloggedIn(false);
+    setClient(null);
     localStorage.removeItem("client");
-    setClient(null)
   };
 
   async function signup(email:string) {
@@ -21,8 +22,8 @@ export const ClientProvider = ({ children }: { children: ReactNode }) => {
       const response = await fetch(`/api/client/signup?email=${email}`);
       if (response.ok) {
           const data = await response.json();
-          localStorage.setItem("client", JSON.stringify(data));
           setClient(data);
+          localStorage.setItem("client", JSON.stringify(data));
           setloggedIn(true);
       }      
       setLoading(false);
