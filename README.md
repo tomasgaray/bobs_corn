@@ -63,3 +63,7 @@ cd bobs_corn
 
 ### 2. Run
 Just open the `BobCorn.sln` file and hit play! The frontend will be available at [https://localhost:63108/]
+
+
+### If the project doesn't start for some reason, please make sure that `BobCorn.WebApi` is set as the Startup Project.
+![instructions](instructions.PNG)
