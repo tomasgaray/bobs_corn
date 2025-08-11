@@ -16,4 +16,7 @@ BobCorn.Tests/obj/
 BobCorn.Handles/bin/
 BobCorn.Handles/obj/
 
+BobCorn.Shared/bin/
+BobCorn.Shared/obj/
+
 .vs/

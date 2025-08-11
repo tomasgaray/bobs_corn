@@ -35,4 +35,25 @@ public class ClientController : ControllerBase
             return StatusCode(500);
         }
     }
+
+    [HttpGet("Profile")]
+    public async Task<IActionResult> GetProfile([FromQuery(Name = "Email")] string Email, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var request = new GetProfileCommand(Email);
+            var profile = await _mediator.Send(request, cancellationToken);
+            return Ok(profile);
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(ex.Errors);
+        }
+        catch (Exception ex)
+        {
+            //TODO move this to middleware
+            Console.Write(ex.Message);
+            return StatusCode(500);
+        }
+    }
 }

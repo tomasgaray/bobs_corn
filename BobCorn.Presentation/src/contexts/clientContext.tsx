@@ -1,6 +1,7 @@
 import { createContext, useState, type ReactNode } from 'react';
 import type { ClientContextType } from '../interfaces/client-context-type';
 import type { Client } from '../interfaces/client';
+import { showError } from '../components/alert';
 
 let localStorageClient = localStorage.getItem('client') != null ? JSON.parse(localStorage.getItem('client')?? ""): null;
 
@@ -25,7 +26,10 @@ export const ClientProvider = ({ children }: { children: ReactNode }) => {
           setClient(data);
           localStorage.setItem("client", JSON.stringify(data));
           setloggedIn(true);
-      }      
+      }
+      else{
+        showError("There are some errors!");
+      }
       setLoading(false);
   }
 

@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BobCorn.Domain\BobCorn.Domain.csproj" />
     <ProjectReference Include="..\BobCorn.Handles\BobCorn.Handles.csproj" />
+    <ProjectReference Include="..\BobCorn.Shared\BobCorn.Shared.csproj" />
   </ItemGroup>
 
 </Project>

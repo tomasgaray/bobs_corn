@@ -23,6 +23,7 @@ public static class ServiceExtensions
 
         services.AddScoped<IValidator<Client>, ClientValidator>();
         services.AddScoped<IValidator<BuyCornCommand>, BuyCornValidator>();
+        services.AddScoped<IValidator<GetProfileCommand>, GetProfileValidator>();        
     }
 
     public static void AddBobCornDbContext(this IServiceCollection services, IConfiguration configuration)

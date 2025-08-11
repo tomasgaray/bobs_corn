@@ -13,7 +13,7 @@ const Navbar = () => {
                 Buy
             </NavLink>
 
-            <NavLink className={(navData) => navData.isActive ? "text-sky-500 hover:text-blue-300" : "hover:text-blue-300" }  to={"/my-corn"}>
+            <NavLink className={(navData) => navData.isActive ? "text-sky-500 hover:text-blue-300" : "hover:text-blue-300" }  to={"/profile"}>
                 My Corns
             </NavLink>
 

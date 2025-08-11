@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useClient } from "../hooks/useClient";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
+import Title from "../components/Title";
 
 function WellcomePage(){
     const [email, setEmail] = useState<string>("");
@@ -22,7 +23,7 @@ function WellcomePage(){
   return ( 
         <>
           <div className="min-h-[calc(100vh-300px)] px-6 py-6 justify-center content-center flex flex-col items-center">
-            <h1 className='bg-linear-to-r from-rose-500 to-violet-500 bg-clip-text text-5xl font-extrabold text-transparent'>!Hi there!</h1>
+            <Title text={"!Hi there!"}/>
             <h3>Please type your email to continue</h3>
 
             <div className="max-w-sm mx-auto mt-5 mb-5">
