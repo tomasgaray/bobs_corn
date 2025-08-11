@@ -5,8 +5,8 @@ import Button from "../components/Button";
 import Title from "../components/Title";
 
 function WellcomePage(){
-    const [email, setEmail] = useState<string>("");
-    const { signup, loggedIn } = useClient();
+    const [email, setEmail,] = useState<string>("");
+    const { signup, loggedIn, loading } = useClient();
 
      const navigate = useNavigate();
 
@@ -42,7 +42,7 @@ function WellcomePage(){
             <h2>!Be careful if you enter your email incorrectly, you might end up giving the corn to someone else!</h2>
 
             <Button 
-                disabled={!email}
+                disabled={!email || loading}
                 onClick={handleGoAhead}
                 label={"Go ahead"}>
             </Button>

@@ -23,9 +23,6 @@ function BuyItemPage(){
         const data = await response.json();
         setItems(data);
       }
-      else{
-        showError("Sorry we could not load the items")
-      }
       setLoading(false);
   }
 

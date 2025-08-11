@@ -1,11 +1,13 @@
 @Server_HostAddress = http://localhost:5176
 
+### Get Items
 GET {{Server_HostAddress}}/api/item
 Accept: application/json
 
-###
-
+### Get Client
 GET {{Server_HostAddress}}/api/client/GetByEmail?email=tomasgaray07@gmail.com
 Accept: application/json
 
-###
+### Get Profile
+GET {{Server_HostAddress}}/api/client/profile?email=tomasgaray07@gmail.com
+Accept: application/json

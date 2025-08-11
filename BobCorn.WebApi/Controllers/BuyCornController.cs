@@ -18,7 +18,7 @@ public class BuyCornController : ControllerBase
 
     [EnableRateLimiting("OneCornPerClient")]
     [HttpPost]
-    public async Task<IActionResult> SignUp([FromBody] BuyCornCommand request, CancellationToken cancellationToken)
+    public async Task<IActionResult> BuyCorn([FromBody] BuyCornCommand request, CancellationToken cancellationToken)
     {
         try
         {
