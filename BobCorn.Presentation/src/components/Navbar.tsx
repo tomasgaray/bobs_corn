@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import { useClient } from "../hooks/useClient";
 
 const Navbar = () => {
@@ -8,9 +9,15 @@ const Navbar = () => {
       <div className="container mx-auto flex justify-between items-center">
         <div className="text-lg font-semibold bg-linear-to-r from-amber-500 to-rose-400 bg-clip-text text-5xl font-extrabold text-transparent">Bob's Corn</div>
         <ul className="flex space-x-6">
-          <li><a href="#" className="hover:text-blue-300">Corn</a></li>
-          <li><a href="#" className="hover:text-blue-300">My Corns</a></li>
-          <li>  <a href="#" className="hover:text-blue-300 flex items-center gap-2" onClick={logout}>
+           <NavLink className={(navData) => navData.isActive ? "text-sky-500 hover:text-blue-300" : "hover:text-blue-300" }  to={"/"}>
+                Buy
+            </NavLink>
+
+            <NavLink className={(navData) => navData.isActive ? "text-sky-500 hover:text-blue-300" : "hover:text-blue-300" }  to={"/my-corn"}>
+                My Corns
+            </NavLink>
+
+            <li><a className="hover:text-blue-300 flex items-center gap-2" onClick={logout}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 640 640"

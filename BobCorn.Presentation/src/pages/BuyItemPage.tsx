@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import type { Item } from "../interfaces/item";
 import ItemCard from "../components/ItemCard";
 import Button from "../components/Button";
+import { useClient } from "../hooks/useClient";
 
 function BuyItemPage(){
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
+  const {client} = useClient();
 
   useEffect(()=>{
     getItems();
@@ -21,12 +23,31 @@ function BuyItemPage(){
       setLoading(false);
   }
 
-  const onSelect = (item: Item)=>{
-    console.log("Item selected", item);
-  }
-    
-  function renderItems(){
+  const buyOneCorn = async (item: Item) =>{
+      setLoading(true);
 
+      const request = { itemId: item.itemId, email: client?.email };
+      const response = await fetch(`/api/buyCorn`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'email': client?.email
+          } as HeadersInit,
+          body: JSON.stringify(request)
+        }
+      );
+      if (response.ok) {
+        //TODO show alert
+        alert("Success, thanks for your purchase");
+      } 
+      if(response.status == 429){
+        alert("Too many requests, please try later");
+      }     
+      setLoading(false);
+  }
+
+  function renderItems(){
     if(loading){
       return <>loading...</>
     }
@@ -38,11 +59,11 @@ function BuyItemPage(){
       </>
     }
     if(items.length === 1) {
-        return <ItemCard item={items[0]} onSelect={onSelect} />
+        return <ItemCard item={items[0]} onSelect={buyOneCorn} />
     }
     return <div className="flex flex-row gap-6">
         {items.map((item) => (
-            <ItemCard key={item.itemId} item={item} onSelect={onSelect} />
+            <ItemCard key={item.itemId} item={item} onSelect={buyOneCorn} />
         ))}
     </div>
   }

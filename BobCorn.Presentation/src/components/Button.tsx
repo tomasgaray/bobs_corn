@@ -1,7 +1,6 @@
 function Button({ label, disabled , onClick }: { label: string, disabled?: boolean, onClick?: () => void }) {
   
   const handleOnClick = ()=>{
-    console.log("Test")
     onClick?.();
   }
   return (

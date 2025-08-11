@@ -4,7 +4,7 @@ function MyCornPage(){
     
   return (
 
-    <>My Page</>
+    <>My Corns</>
   );
 };
 
