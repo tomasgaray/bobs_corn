@@ -9,7 +9,7 @@ public class ClientRepositoryTests
 {
     private BobCornDbContext _context = null!;
     private ClientRepository _repository = null!;
-    private Fixture _fixture = new Fixture();
+    private Fixture _fixture = new();
 
     [SetUp]
     public void SetUp()
