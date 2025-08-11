@@ -5,7 +5,7 @@ import WellcomeLayout from './layout/WellcomeLayout';
 import WellcomePage from './pages/WellcomePage';
 import PrivateRoute from './PrivateRoute';
 import UserLayout from './layout/UserLayout';
-import MyCornPage from './pages/MyCornPage';
+import ProfilePage from './pages/ProfilePage';
 import BuyItemPage from './pages/BuyItemPage';
 
 function App() {
@@ -15,7 +15,7 @@ function App() {
                 <Routes>
                     <Route path="/" element={<PrivateRoute component={<UserLayout />} />} > 
                         <Route path="/" element={<BuyItemPage/>} />
-                        <Route path="/my-corn" element={<MyCornPage/>} />           
+                        <Route path="/profile" element={<ProfilePage/>} />           
                         <Route path="/*" element={<Navigate state={{ from: "*" }}to="/" />} />
                     </Route>
                     <Route path="/wellcome" element={<WellcomeLayout />}> 
